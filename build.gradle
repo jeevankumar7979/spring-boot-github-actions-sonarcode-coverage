@@ -52,7 +52,8 @@ tasks.named('jacocoTestReport') {
 
 sonar {
 	properties {
-		property 'sonar.projectKey', 'jeevankumar_spring-boot-github-actions-sonarcode-coverage'
+		property 'sonar.projectKey', 'jeevankumar7979_spring-boot-github-actions-sonarcode-coverage'
+		property 'sonar.organization', 'jeevankumar7979'
 		property 'sonar.projectName', 'spring-boot-github-actions-sonarcode-coverage'
 		property 'sonar.coverage.jacoco.xmlReportPaths', 'build/reports/jacoco/test/jacocoTestReport.xml'
 	}

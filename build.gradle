@@ -3,6 +3,7 @@ plugins {
 	id 'jacoco'
 	id 'org.springframework.boot' version '4.2.1'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.sonarqube' version '7.6.0.18749'
 }
 
 group = 'com.jeevankumar'
@@ -46,5 +47,13 @@ tasks.named('jacocoTestReport') {
 		xml.required = true
 		html.required = true
 		csv.required = false
+	}
+}
+
+sonar {
+	properties {
+		property 'sonar.projectKey', 'jeevankumar_spring-boot-github-actions-sonarcode-coverage'
+		property 'sonar.projectName', 'spring-boot-github-actions-sonarcode-coverage'
+		property 'sonar.coverage.jacoco.xmlReportPaths', 'build/reports/jacoco/test/jacocoTestReport.xml'
 	}
 }

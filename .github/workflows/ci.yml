@@ -36,6 +36,13 @@ jobs:
           path: build/reports/jacoco/test/
           if-no-files-found: warn
 
+      - name: Run SonarQube analysis
+        if: github.event_name == 'push'
+        env:
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: ./gradlew sonar
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
